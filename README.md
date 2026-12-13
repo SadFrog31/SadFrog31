@@ -10,9 +10,9 @@ I build local AI systems in Python, from document search and model inference to 
 
 ### [Local Knowledge Assistant](https://github.com/SadFrog31/local-knowledge-assistant)
 
-I built a search tool for Python and Markdown files using SQLite FTS5, with optional answers from Ollama.
+I built a local FastAPI service that searches Python and Markdown files, validates citations and streams quoted answers. It supports a lexical baseline and optional Ollama inference.
 
-**Why keep AND search?** On a synthetic development set, OR improved top-three retrieval from 6/10 to 10/10. But it also returned passages for 4 of 5 unsupported questions, up from zero. [Inspect the failures](https://github.com/SadFrog31/local-knowledge-assistant/blob/main/eval/lexical/report.md).
+**Does a valid citation mean a correct answer?** On [60 held-out questions](https://github.com/SadFrog31/local-knowledge-assistant/blob/90b2c3d320898f1a8b405e82477ccc87dab7cec1/eval/application-v1/README.md), all 48 quotes from the lexical baseline matched the cited lines. Only 20 contained a reference answer in the expected document.
 
 ### [LLM Release Gate](https://github.com/SadFrog31/llm-release-gate)
 
