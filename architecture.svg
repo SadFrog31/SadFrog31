@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="210" viewBox="0 0 840 210">
+  <title>Retrieval, inference and evaluation</title>
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".25">
+      <stop stop-color="#08182e"/><stop offset=".5" stop-color="#123058"/><stop offset="1" stop-color="#071929"/>
+    </linearGradient>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1" fill="#84c9ff" opacity=".23"/>
+    </pattern>
+    <linearGradient id="glass" x2=".7" y2="1">
+      <stop stop-color="#247dd4"/><stop offset="1" stop-color="#10274c"/>
+    </linearGradient>
+    <g id="link" fill="none" stroke="#62dbc8" stroke-width="3">
+      <path d="M0 0H142m-10-10 10 10-10 10"/>
+      <path d="M0-29H28L44-13H92L108-29H146M0 29H28L44 13H92L108 29H146" opacity=".45" stroke-width="2"/>
+      <circle cx="68" r="6" fill="#082442"/>
+    </g>
+    <path id="layer" d="M-59 0 0-27 59 0 0 27Z"/>
+  </defs>
+  <rect width="840" height="210" rx="18" fill="url(#sky)"/>
+  <rect width="840" height="210" rx="18" fill="url(#grid)"/>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <use xlink:href="#link" x="206" y="79"/>
+    <use xlink:href="#link" x="486" y="79"/>
+    <g transform="translate(140 79)" stroke="#87cbff" stroke-width="3" fill="url(#glass)">
+      <use xlink:href="#layer" y="24"/><use xlink:href="#layer"/><use xlink:href="#layer" y="-24"/>
+      <path d="M-20-24 0-33 20-24 0-15Z" fill="#95f6e1" stroke="none"/>
+    </g>
+    <g transform="translate(420 79)" fill="none" stroke="#85caff" stroke-width="4">
+      <path id="pins" d="M-24-54v14M-8-54v14M8-54v14M24-54v14"/>
+      <use xlink:href="#pins" transform="rotate(90)"/><use xlink:href="#pins" transform="rotate(180)"/><use xlink:href="#pins" transform="rotate(270)"/>
+      <rect x="-41" y="-41" width="82" height="82" rx="10" fill="url(#glass)"/>
+      <path d="M-26 0H-15L-6-21 6 21 15 0H26" stroke="#a1ffeb" stroke-width="5"/>
+    </g>
+    <g transform="translate(700 79)" fill="none" stroke="#8acfff" stroke-width="4">
+      <circle r="49" stroke-dasharray="2 9"/>
+      <circle r="37" fill="url(#glass)" stroke="#76e6d3"/>
+      <path d="M-18 0-5 13 19-14" stroke="#b3ffeb" stroke-width="7"/>
+    </g>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="36" fill="#f3f9ff" text-anchor="middle">
+    <text x="140" y="181">Retrieval</text>
+    <text x="420" y="181">Inference</text>
+    <text x="700" y="181">Evaluation</text>
+  </g>
+</svg>

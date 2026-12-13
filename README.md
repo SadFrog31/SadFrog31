@@ -1,33 +1,39 @@
-# Daniil · AI Engineering
+# Daniil Savchenko
 
-I build and test local AI systems in Python. I bring a QA perspective to retrieval, model evaluation and inference reliability.
+**AI Engineer** · Prague · [Email](mailto:daniil.savchenko31@gmail.com)
+
+I build and test local AI systems in Python. My QA background drives me to look for the failures behind an improving score.
+
+![Three areas of my work, from document retrieval to model inference and evaluation](architecture.svg)
 
 ## Featured projects
 
-**[Local Knowledge Assistant](https://github.com/SadFrog31/local-knowledge-assistant)** · I compared SQLite FTS5 AND and OR on the same Python and Markdown passages. [On 15 synthetic development questions](https://github.com/SadFrog31/local-knowledge-assistant/blob/main/eval/lexical/report.md), OR raised Recall@3 from 6/10 to 10/10. Four of five unsupported questions gained hits. I kept AND as the default.
+### [Local Knowledge Assistant](https://github.com/SadFrog31/local-knowledge-assistant)
 
-**[LLM Release Gate](https://github.com/SadFrog31/llm-release-gate)** · I built an offline check that validates paired rankings and recomputes the metrics. [It blocked the search change](https://github.com/SadFrog31/llm-release-gate/blob/main/retrieval/report.json) because the four new unsupported matches violated the frozen rule. [Run the two-minute demo](https://github.com/SadFrog31/llm-release-gate/blob/main/docs/two-minutes.md). A [separate Qwen experiment](https://github.com/SadFrog31/llm-release-gate/blob/main/docs/results.md) found 11 new failed checks across three synthetic cases over two seeds.
+I built a search tool for Python and Markdown files using SQLite FTS5, with optional answers from Ollama.
 
-**[Durable Inference Service](https://github.com/SadFrog31/durable-inference-service)** · I built a PostgreSQL queue with leases, retries and budget reservations. [A local verification run](https://github.com/SadFrog31/durable-inference-service/blob/main/STATUS.md) passed 37 tests. A separate live Ollama check confirmed duplicate submissions reused one job ID. No sustained load test.
+**Why keep AND search?** On a synthetic development set, OR improved top-three retrieval from 6/10 to 10/10. But it also returned passages for 4 of 5 unsupported questions, up from zero. [Inspect the failures](https://github.com/SadFrog31/local-knowledge-assistant/blob/main/eval/lexical/report.md).
 
-## Other experiments
+### [LLM Release Gate](https://github.com/SadFrog31/llm-release-gate)
 
-- [Test-Driven Coding Agent](https://github.com/SadFrog31/test-driven-coding-agent) · [Scripted retries](https://github.com/SadFrog31/test-driven-coding-agent/blob/main/RESULTS.md) raised acceptance from 1/3 to 2/3. The [live model](https://github.com/SadFrog31/test-driven-coding-agent/blob/main/evidence/live/RESULTS.md) solved all three known tasks immediately, leaving retries untested.
-- [Model Adaptation Lab](https://github.com/SadFrog31/model-adaptation-lab) · After [template reuse](https://github.com/SadFrog31/model-adaptation-lab/blob/main/audit/README.md), I tested LoRA on [fresh synthetic cases](https://github.com/SadFrog31/model-adaptation-lab/blob/main/v2/README.md). Top-three hits were 17/32 adapted, 14/32 original and 13/32 prompted. Gains came only from Python identifiers. With 0/12 unfamiliar paraphrases and hits on 3/16 unsupported questions, I [ruled out integration](https://github.com/SadFrog31/model-adaptation-lab/blob/main/v2/decision.json).
+This offline tool checks saved rankings and model responses against fixed release rules.
 
-**Tools** · Python, PyTorch, Transformers, PEFT, Ollama, SQLite FTS5, PostgreSQL, Docker, pytest and GitHub Actions.
+**The gate blocked the OR change** because of the [new unsupported matches](https://github.com/SadFrog31/llm-release-gate/blob/main/retrieval/report.json). In a [separate Qwen prompt comparison](https://github.com/SadFrog31/llm-release-gate/blob/main/docs/results.md), it flagged 11 newly failing checks across three synthetic questions and two seeds.
 
-<details>
-<summary>QA background and languages</summary>
+### [Durable Inference Service](https://github.com/SadFrog31/durable-inference-service)
 
-I use risk-based test design, manual and exploratory testing, regression and smoke tests, defect analysis, and API and SQL checks. I’m developing my Playwright, API automation and CI testing skills.
+A command-line client submits jobs to PostgreSQL. A polling worker handles retries and reserves synthetic budget units before inference.
 
-- Ukrainian, Native
-- Russian, Native
-- English, Upper-Intermediate to Advanced
-- Czech, Upper-Intermediate
+**What happens if I submit the same job twice?** In a [local Ollama run](https://github.com/SadFrog31/durable-inference-service/blob/main/STATUS.md), identical submissions returned the same job ID before and after generation. The next poll found no work.
 
-</details>
+## More experiments
 
-- Email: `daniil.savchenko31@gmail.com`
-- Location: `Prague, Czechia`
+**[Model Adaptation Lab](https://github.com/SadFrog31/model-adaptation-lab)** · I kept a LoRA query rewriter out of the assistant. It recovered three extra Python definitions but [missed all 12 unfamiliar paraphrases in the top three](https://github.com/SadFrog31/model-adaptation-lab/blob/main/v2/decision.json) in a synthetic evaluation.
+
+**[Test-Driven Coding Agent](https://github.com/SadFrog31/test-driven-coding-agent)** · I run proposed Python fixes in Docker with pytest and separate acceptance checks. In a [local model comparison](https://github.com/SadFrog31/test-driven-coding-agent/blob/main/evidence/live/RESULTS.md), all three known tasks passed on the first edit in both modes, so the benefit of retries remains open.
+
+## Tools I use
+
+**Models and retrieval** · PyTorch, Transformers, PEFT, Ollama, SQLite FTS5
+
+**Engineering and testing** · Python, PostgreSQL, Docker, pytest, GitHub Actions
