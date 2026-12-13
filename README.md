@@ -12,7 +12,9 @@ I build local AI systems in Python, from document search and model inference to 
 
 I built a local FastAPI service that searches Python and Markdown files, validates citations and streams quoted answers. It supports a lexical baseline and optional Ollama inference.
 
-**Does a valid citation mean a correct answer?** On [60 held-out questions](https://github.com/SadFrog31/local-knowledge-assistant/blob/90b2c3d320898f1a8b405e82477ccc87dab7cec1/eval/application-v1/README.md), all 48 quotes from the lexical baseline matched the cited lines. Only 20 contained a reference answer in the expected document.
+**Why I kept the lexical default.** On [60 held-out SQuAD questions](https://github.com/SadFrog31/local-knowledge-assistant/blob/35b51eeaea8280e0eb49a1617e6d9b8d24810b6f/eval/application-v1-ollama/README.md), Qwen 3.5 9B returned 27 supported quotes versus 20 for the lexical selector. But it answered all 30 unanswerable questions, including eight where the lexical selector correctly abstained.
+
+The [Docker demo](https://github.com/SadFrog31/local-knowledge-assistant/blob/35b51eeaea8280e0eb49a1617e6d9b8d24810b6f/eval/application-v1-http/README.md) handled 200 local HTTP requests at concurrency four with zero errors and 9.03 ms p95 latency using lexical selection.
 
 ### [LLM Release Gate](https://github.com/SadFrog31/llm-release-gate)
 
