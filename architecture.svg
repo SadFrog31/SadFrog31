@@ -1,46 +1,126 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="210" viewBox="0 0 840 210">
-  <title>Retrieval, inference and evaluation</title>
-  <defs>
-    <linearGradient id="sky" x2="1" y2=".25">
-      <stop stop-color="#08182e"/><stop offset=".5" stop-color="#123058"/><stop offset="1" stop-color="#071929"/>
-    </linearGradient>
-    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="10" cy="10" r="1" fill="#84c9ff" opacity=".23"/>
-    </pattern>
-    <linearGradient id="glass" x2=".7" y2="1">
-      <stop stop-color="#247dd4"/><stop offset="1" stop-color="#10274c"/>
-    </linearGradient>
-    <g id="link" fill="none" stroke="#62dbc8" stroke-width="3">
-      <path d="M0 0H142m-10-10 10 10-10 10"/>
-      <path d="M0-29H28L44-13H92L108-29H146M0 29H28L44 13H92L108 29H146" opacity=".45" stroke-width="2"/>
-      <circle cx="68" r="6" fill="#082442"/>
-    </g>
-    <path id="layer" d="M-59 0 0-27 59 0 0 27Z"/>
-  </defs>
-  <rect width="840" height="210" rx="18" fill="url(#sky)"/>
-  <rect width="840" height="210" rx="18" fill="url(#grid)"/>
-  <g stroke-linejoin="round" stroke-linecap="round">
-    <use xlink:href="#link" x="206" y="79"/>
-    <use xlink:href="#link" x="486" y="79"/>
-    <g transform="translate(140 79)" stroke="#87cbff" stroke-width="3" fill="url(#glass)">
-      <use xlink:href="#layer" y="24"/><use xlink:href="#layer"/><use xlink:href="#layer" y="-24"/>
-      <path d="M-20-24 0-33 20-24 0-15Z" fill="#95f6e1" stroke="none"/>
-    </g>
-    <g transform="translate(420 79)" fill="none" stroke="#85caff" stroke-width="4">
-      <path id="pins" d="M-24-54v14M-8-54v14M8-54v14M24-54v14"/>
-      <use xlink:href="#pins" transform="rotate(90)"/><use xlink:href="#pins" transform="rotate(180)"/><use xlink:href="#pins" transform="rotate(270)"/>
-      <rect x="-41" y="-41" width="82" height="82" rx="10" fill="url(#glass)"/>
-      <path d="M-26 0H-15L-6-21 6 21 15 0H26" stroke="#a1ffeb" stroke-width="5"/>
-    </g>
-    <g transform="translate(700 79)" fill="none" stroke="#8acfff" stroke-width="4">
-      <circle r="49" stroke-dasharray="2 9"/>
-      <circle r="37" fill="url(#glass)" stroke="#76e6d3"/>
-      <path d="M-18 0-5 13 19-14" stroke="#b3ffeb" stroke-width="7"/>
-    </g>
-  </g>
-  <g font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="36" fill="#f3f9ff" text-anchor="middle">
-    <text x="140" y="181">Retrieval</text>
-    <text x="420" y="181">Inference</text>
-    <text x="700" y="181">Evaluation</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="222" viewBox="0 0 800 222" role="img" aria-labelledby="name detail">
+<title id="name">Retrieval, inference and evaluation</title>
+<desc id="detail">Documents are ranked for retrieval, passed through a model for inference and evaluated against checks.</desc>
+<rect x="0" y="0" width="800" height="222" fill="#141414" stroke="none" stroke-width="2"/>
+<rect x="1" y="1" width="798" height="220" fill="none" stroke="#464646" stroke-width="2"/>
+<path d="M266 24v36m0 72v66" fill="none" stroke="#464646" stroke-width="2"/>
+<path d="M229 95h74m-10 -9 10 9-10 9" fill="none" stroke="#B3B3B3" stroke-width="2.5"/>
+<path d="M534 24v36m0 72v66" fill="none" stroke="#464646" stroke-width="2"/>
+<path d="M497 95h74m-10 -9 10 9-10 9" fill="none" stroke="#B3B3B3" stroke-width="2.5"/>
+<text x="134" y="187" fill="#E5E5E5" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" text-anchor="middle">Retrieval</text>
+<text x="400" y="187" fill="#E5E5E5" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" text-anchor="middle">Inference</text>
+<text x="666" y="187" fill="#E5E5E5" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" text-anchor="middle">Evaluation</text>
+<g transform="translate(134 88)">
+<g transform="translate(0 20)">
+<path d="M-58 0 0-28 58 0 0 28Z" fill="#141414" stroke="#B3B3B3" stroke-width="2.4"/>
+</g>
+<g transform="translate(0 0)">
+<path d="M-58 0 0-28 58 0 0 28Z" fill="#141414" stroke="#B3B3B3" stroke-width="2.4"/>
+</g>
+<g transform="translate(0 -20)">
+<path d="M-58 0 0-28 58 0 0 28Z" fill="#141414" stroke="#E5E5E5" stroke-width="2.4"/>
+</g>
+<path d="M-29-20 0-34 29-20 0-6Z" fill="none" stroke="#E5E5E5" stroke-width="2"/>
+<path d="M-14-20 0-27 14-20 0-13Z" fill="#E5E5E5" stroke="#E5E5E5" stroke-width="1"/>
+</g>
+<g transform="translate(400 88)">
+<g transform="rotate(0)">
+<path d="M-24-54v14M-8-54v14M8-54v14M24-54v14" fill="none" stroke="#B3B3B3" stroke-width="2.4"/>
+</g>
+<g transform="rotate(90)">
+<path d="M-24-54v14M-8-54v14M8-54v14M24-54v14" fill="none" stroke="#B3B3B3" stroke-width="2.4"/>
+</g>
+<g transform="rotate(180)">
+<path d="M-24-54v14M-8-54v14M8-54v14M24-54v14" fill="none" stroke="#B3B3B3" stroke-width="2.4"/>
+</g>
+<g transform="rotate(270)">
+<path d="M-24-54v14M-8-54v14M8-54v14M24-54v14" fill="none" stroke="#B3B3B3" stroke-width="2.4"/>
+</g>
+<rect x="-40" y="-40" width="80" height="80" fill="none" stroke="#E5E5E5" stroke-width="2.5"/>
+<rect x="-23" y="-23" width="10" height="10" fill="#E5E5E5" stroke="none" stroke-width="2"/>
+<rect x="-23" y="-5" width="10" height="10" fill="#666666" stroke="none" stroke-width="2"/>
+<rect x="-23" y="13" width="10" height="10" fill="#666666" stroke="none" stroke-width="2"/>
+<rect x="-5" y="-23" width="10" height="10" fill="#666666" stroke="none" stroke-width="2"/>
+<rect x="-5" y="-5" width="10" height="10" fill="#E5E5E5" stroke="none" stroke-width="2"/>
+<rect x="-5" y="13" width="10" height="10" fill="#666666" stroke="none" stroke-width="2"/>
+<rect x="13" y="-23" width="10" height="10" fill="#666666" stroke="none" stroke-width="2"/>
+<rect x="13" y="-5" width="10" height="10" fill="#666666" stroke="none" stroke-width="2"/>
+<rect x="13" y="13" width="10" height="10" fill="#E5E5E5" stroke="none" stroke-width="2"/>
+</g>
+<g transform="translate(666 88)">
+<circle r="41" fill="none" stroke="#E5E5E5" stroke-width="2.5"/>
+<g transform="rotate(0)">
+<path d="M0-57v10" fill="none" stroke="#B3B3B3" stroke-width="2"/>
+</g>
+<g transform="rotate(15)">
+<path d="M0-54v5" fill="none" stroke="#858585" stroke-width="2"/>
+</g>
+<g transform="rotate(30)">
+<path d="M0-54v5" fill="none" stroke="#858585" stroke-width="2"/>
+</g>
+<g transform="rotate(45)">
+<path d="M0-54v5" fill="none" stroke="#858585" stroke-width="2"/>
+</g>
+<g transform="rotate(60)">
+<path d="M0-54v5" fill="none" stroke="#858585" stroke-width="2"/>
+</g>
+<g transform="rotate(75)">
+<path d="M0-54v5" fill="none" stroke="#858585" stroke-width="2"/>
+</g>
+<g transform="rotate(90)">
+<path d="M0-57v10" fill="none" stroke="#B3B3B3" stroke-width="2"/>
+</g>
+<g transform="rotate(105)">
+<path d="M0-54v5" fill="none" stroke="#858585" stroke-width="2"/>
+</g>
+<g transform="rotate(120)">
+<path d="M0-54v5" fill="none" stroke="#858585" stroke-width="2"/>
+</g>
+<g transform="rotate(135)">
+<path d="M0-54v5" fill="none" stroke="#858585" stroke-width="2"/>
+</g>
+<g transform="rotate(150)">
+<path d="M0-54v5" fill="none" stroke="#858585" stroke-width="2"/>
+</g>
+<g transform="rotate(165)">
+<path d="M0-54v5" fill="none" stroke="#858585" stroke-width="2"/>
+</g>
+<g transform="rotate(180)">
+<path d="M0-57v10" fill="none" stroke="#B3B3B3" stroke-width="2"/>
+</g>
+<g transform="rotate(195)">
+<path d="M0-54v5" fill="none" stroke="#858585" stroke-width="2"/>
+</g>
+<g transform="rotate(210)">
+<path d="M0-54v5" fill="none" stroke="#858585" stroke-width="2"/>
+</g>
+<g transform="rotate(225)">
+<path d="M0-54v5" fill="none" stroke="#858585" stroke-width="2"/>
+</g>
+<g transform="rotate(240)">
+<path d="M0-54v5" fill="none" stroke="#858585" stroke-width="2"/>
+</g>
+<g transform="rotate(255)">
+<path d="M0-54v5" fill="none" stroke="#858585" stroke-width="2"/>
+</g>
+<g transform="rotate(270)">
+<path d="M0-57v10" fill="none" stroke="#B3B3B3" stroke-width="2"/>
+</g>
+<g transform="rotate(285)">
+<path d="M0-54v5" fill="none" stroke="#858585" stroke-width="2"/>
+</g>
+<g transform="rotate(300)">
+<path d="M0-54v5" fill="none" stroke="#858585" stroke-width="2"/>
+</g>
+<g transform="rotate(315)">
+<path d="M0-54v5" fill="none" stroke="#858585" stroke-width="2"/>
+</g>
+<g transform="rotate(330)">
+<path d="M0-54v5" fill="none" stroke="#858585" stroke-width="2"/>
+</g>
+<g transform="rotate(345)">
+<path d="M0-54v5" fill="none" stroke="#858585" stroke-width="2"/>
+</g>
+<path d="M-19 0-5 14 21-14" fill="none" stroke="#E5E5E5" stroke-width="4"/>
+</g>
 </svg>
