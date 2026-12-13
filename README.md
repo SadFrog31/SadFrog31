@@ -10,9 +10,11 @@ I build local AI systems in Python, from document search and model inference to 
 
 ### [Local Knowledge Assistant](https://github.com/SadFrog31/local-knowledge-assistant)
 
-I built a search tool for Python and Markdown files using SQLite FTS5, with optional answers from Ollama.
+I built a local FastAPI service that searches Python and Markdown files, validates citations and streams quoted answers. It supports a lexical baseline and optional Ollama inference.
 
-**Why keep AND search?** On a synthetic development set, OR improved top-three retrieval from 6/10 to 10/10. But it also returned passages for 4 of 5 unsupported questions, up from zero. [Inspect the failures](https://github.com/SadFrog31/local-knowledge-assistant/blob/main/eval/lexical/report.md).
+**Why I kept the lexical default.** On [60 held-out SQuAD questions](https://github.com/SadFrog31/local-knowledge-assistant/blob/35b51eeaea8280e0eb49a1617e6d9b8d24810b6f/eval/application-v1-ollama/README.md), Qwen 3.5 9B returned 27 supported quotes versus 20 for the lexical selector. But it answered all 30 unanswerable questions, including eight where the lexical selector correctly abstained.
+
+The [Docker demo](https://github.com/SadFrog31/local-knowledge-assistant/blob/35b51eeaea8280e0eb49a1617e6d9b8d24810b6f/eval/application-v1-http/README.md) handled 200 local HTTP requests at concurrency four with zero errors and 9.03 ms p95 latency using lexical selection.
 
 ### [LLM Release Gate](https://github.com/SadFrog31/llm-release-gate)
 
