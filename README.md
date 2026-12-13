@@ -2,7 +2,7 @@
 
 **AI Engineer** · Prague · [Email](mailto:daniil.savchenko31@gmail.com)
 
-I build and test local AI systems in Python. My QA background drives me to look for the failures behind an improving score.
+I build local AI systems in Python, from document search and model inference to release checks for LLMs.
 
 ![Three areas of my work, from document retrieval to model inference and evaluation](architecture.svg)
 
@@ -28,9 +28,17 @@ A command-line client submits jobs to PostgreSQL. A polling worker handles retri
 
 ## More experiments
 
-**[Model Adaptation Lab](https://github.com/SadFrog31/model-adaptation-lab)** · I kept a LoRA query rewriter out of the assistant. It recovered three extra Python definitions but [missed all 12 unfamiliar paraphrases in the top three](https://github.com/SadFrog31/model-adaptation-lab/blob/main/v2/decision.json) in a synthetic evaluation.
+### [Model Adaptation Lab](https://github.com/SadFrog31/model-adaptation-lab)
 
-**[Test-Driven Coding Agent](https://github.com/SadFrog31/test-driven-coding-agent)** · I run proposed Python fixes in Docker with pytest and separate acceptance checks. In a [local model comparison](https://github.com/SadFrog31/test-driven-coding-agent/blob/main/evidence/live/RESULTS.md), all three known tasks passed on the first edit in both modes, so the benefit of retries remains open.
+**Can LoRA improve document search?** I compared a fine-tuned query rewriter with the original search on synthetic questions.
+
+> **Top-three hits rose from 14/32 to 17/32.** All gains came from Python identifiers. The rewriter missed all 12 unfamiliar paraphrases, so I [kept the original search](https://github.com/SadFrog31/model-adaptation-lab/blob/main/v2/decision.json).
+
+### [Test-Driven Coding Agent](https://github.com/SadFrog31/test-driven-coding-agent)
+
+**Do retries help a coding agent fix bugs?** I compared single-edit and retry modes using a local model and Docker-isolated Python tests.
+
+> **3/3 known tasks passed on the first edit** in both modes. The agent never needed a retry, so [the comparison](https://github.com/SadFrog31/test-driven-coding-agent/blob/main/evidence/live/RESULTS.md) leaves that question open.
 
 ## Tools I use
 
