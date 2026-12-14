@@ -22,6 +22,3 @@ PostgreSQL coordinates workers and rejects late results. In a [local Ollama run]
 
 [LLM Release Gate](https://github.com/SadFrog31/llm-release-gate) checks saved rankings and structured responses for regressions. [Test-Driven Coding Agent](https://github.com/SadFrog31/test-driven-coding-agent) replays small Python repairs in Docker. The three known tasks passed on the first model edit, leaving the value of retries open.
 
-## How I use AI tools
-
-I use Codex to draft code, tests and documentation. The repositories include automated checks, saved outputs and replay commands so readers can verify the claims. Scripted demonstrations, model runs and follow-up analyses are labeled separately.
