@@ -1,32 +1,44 @@
 # Daniil Savchenko
 
-**AI engineering project experience** · Prague · [Email](mailto:daniil.savchenko31@gmail.com) · [GitHub](https://github.com/SadFrog31)
+**AI Engineer · Python · Retrieval, evaluation and LLM infrastructure** · Prague
 
-These are independent portfolio projects. They run locally and use public or synthetic test data.
+[Email](mailto:daniil.savchenko31@gmail.com) · [GitHub](https://github.com/SadFrog31)
+
+Independent portfolio projects. They run locally on public or synthetic data. CI runs on every repository, and saved results replay offline.
+
+**Stack:** Python · PyTorch · Transformers · PEFT/LoRA · Ollama · FastAPI · PostgreSQL · SQLite FTS5 · Pydantic · Docker · pytest · Ruff · uv · GitHub Actions
 
 ## Retrieval and evaluation
 
-[Local Knowledge Assistant](https://github.com/SadFrog31/local-knowledge-assistant) · Python, FastAPI, SQLite FTS5, Ollama
+**[Local Knowledge Assistant](https://github.com/SadFrog31/local-knowledge-assistant)** · *FastAPI · SQLite FTS5 · Ollama · Docker*
 
-- Built a search API for Markdown and Python files. Validated quote boundaries and source references before streaming answers.
-- Compared keyword search, context-based ranking and an extra check on selected quotes across 450 passages. Measured both correct answers and the cost of answering unsupported questions.
-- Documented why the system still misses many answerable questions and why a more permissive default would be risky.
+- Built a search API for Markdown and Python files. It validates quotes and their source lines before streaming answers.
+- Evaluated keyword search, context-based ranking and a quote check on 240 SQuAD 2.0 questions, measuring both supported answers and abstentions on unanswerable questions.
+- Kept strict search as the default (21 of 120 supported, 108 of 120 correct abstentions). Matching any keyword raised support to 87 but cut correct abstentions to 35.
+- Compared a Qwen 3.5 9B selector with word matching: 27 against 20 supported quotes, but Qwen answered all 30 unanswerable questions, so it was not adopted.
+
+**[LLM Release Gate](https://github.com/SadFrog31/llm-release-gate)** · *Python · Pydantic · Ollama*
+
+- Built a gate that compares a baseline and a candidate and returns PASS, BLOCK or ERROR with reasons. One new failing check blocks a release even when other checks improve.
+- Sealed a held-out study with a hash manifest so its report replays byte for byte. Separated consistent regressions from seed-dependent ones (5 consistent, 1 on a single seed).
 
 ## Model adaptation
 
-[Model Adaptation Lab](https://github.com/SadFrog31/model-adaptation-lab) · PyTorch, Transformers, PEFT
+**[Model Adaptation Lab](https://github.com/SadFrog31/model-adaptation-lab)** · *PyTorch · Transformers · PEFT*
 
-- Evaluated a LoRA query rewriter against the original questions, prompted rewrites and simple search rules.
-- Identified overlapping templates in the first study. Tested new wording and rejected integration after the model missed all 12 unfamiliar paraphrases.
+- Fine-tuned a LoRA query rewriter and compared it with the original questions, prompted rewrites and simple search rules on a pinned index.
+- The adapter raised top-three hits from 14 to 17 of 32 (sign test p = 0.25). A one-line identifier rule tested afterward reached 20.
+- Found overlapping templates in the first study and retested on new wording. Rejected integration after every method missed all 12 new paraphrases.
 
-## Backend engineering
+## Backend and agent infrastructure
 
-[Durable Inference Service](https://github.com/SadFrog31/durable-inference-service) · Python, PostgreSQL, pytest
+**[Durable Inference Service](https://github.com/SadFrog31/durable-inference-service)** · *Python · PostgreSQL · pytest*
 
-- Implemented job deduplication, expiring leases and transactional reservations for a shared synthetic budget.
-- Kept generation outside database transactions. Used attempt numbers and database time to reject late completions.
-- Added structured worker events and simulated database connection failures to test recovery.
+- Implemented idempotent job submission, expiring leases fenced by attempt number, and budget reservations made inside transactions.
+- Kept model calls outside database transactions and charged uncertain outcomes conservatively. Added graceful shutdown and a queue health command.
+- Tested on real PostgreSQL, including contention, lease expiry, killed workers and lost database connections.
 
-## Additional work
+**[Test-Driven Coding Agent](https://github.com/SadFrog31/test-driven-coding-agent)** · *Python · Docker · Ollama*
 
-[Release checks](https://github.com/SadFrog31/llm-release-gate) compare structured predictions and rankings. [Patch replay](https://github.com/SadFrog31/test-driven-coding-agent) separates public repair tests from independent acceptance checks.
+- Built a bounded repair loop that edits one Python file from public tests in a network-isolated, read-only, non-root Docker sandbox.
+- Graded each saved patch with independent acceptance tests kept outside the repair loop. A live Qwen run passed all three known tasks on the first edit, so the value of retries is still untested.
