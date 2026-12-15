@@ -49,6 +49,7 @@ A CLI and polling workers that run local model jobs through a PostgreSQL queue.
 
 - **[LLM Release Gate](https://github.com/SadFrog31/llm-release-gate):** compares a baseline and a candidate and returns PASS, BLOCK or ERROR with reasons. One new failing check blocks a release even if other checks improve. *Pydantic · Ollama*
 - **[Test-Driven Coding Agent](https://github.com/SadFrog31/test-driven-coding-agent):** repairs a Python file from public tests in a network-isolated, read-only Docker sandbox. A live Qwen run passed all three known tasks on the first edit, so the value of retries is still untested. *Docker · Ollama*
+- **[FastAPI Docs QA](https://github.com/SadFrog31/fastapi-docs-qa):** answers from the pinned FastAPI tutorial with line citations, a clarifying question or a decline. On development data, blinded human review estimated about 17 of 50 responses fully correct, even though 44 of 50 chose the expected action. The design is frozen for a one-time held-out run. *FastAPI · Nomic · Ollama · Docker*
 
 ## How I work
 

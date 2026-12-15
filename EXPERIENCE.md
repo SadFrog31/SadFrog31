@@ -22,6 +22,13 @@ Independent portfolio projects. They run locally on public or synthetic data. CI
 - Built a gate that compares a baseline and a candidate and returns PASS, BLOCK or ERROR with reasons. One new failing check blocks a release even when other checks improve.
 - Sealed a held-out study with a hash manifest so its report replays byte for byte. Separated consistent regressions from seed-dependent ones (5 consistent, 1 on a single seed).
 
+**[FastAPI Docs QA](https://github.com/SadFrog31/fastapi-docs-qa)** · *Python · FastAPI · SQLite FTS5 · Nomic · Ollama · Docker · Playwright*
+
+- Built a local question-answering service over the pinned FastAPI 0.115.12 tutorial. It answers with cited source lines, asks for clarification or declines, through a web UI, CLI and API, all checked live in Docker and in the browser.
+- Raised retrieval recall@5 from 69% (BM25) to 87% on 34 development questions with rank fusion of BM25 and Nomic embeddings over clauses.
+- Ran a blinded human review showing that the action score (44 of 50) overstated quality. About 17 of 50 responses were fully correct, and every answer given without retrieved evidence was wrong.
+- Kept a Qwen evidence verifier opt-in after it missed targets set in advance (33 of 50 expected actions, McNemar p = 0.035). Froze the design with a hash manifest for a one-time held-out evaluation, which is still pending.
+
 ## Model adaptation
 
 **[Model Adaptation Lab](https://github.com/SadFrog31/model-adaptation-lab)** · *PyTorch · Transformers · PEFT*
