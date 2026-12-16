@@ -27,7 +27,8 @@ Independent portfolio projects. They run locally on public or synthetic data. CI
 - Built a local question-answering service over the pinned FastAPI 0.115.12 tutorial. It answers with cited source lines, asks for clarification or declines, through a web UI, CLI and API, all checked live in Docker and in the browser.
 - Raised retrieval recall@5 from 69% (BM25) to 87% on 34 development questions with rank fusion of BM25 and Nomic embeddings over clauses.
 - Ran a blinded human review showing that the action score (44 of 50) overstated quality. About 17 of 50 responses were fully correct, and every answer given without retrieved evidence was wrong.
-- Kept a Qwen evidence verifier opt-in after it missed targets set in advance (33 of 50 expected actions, McNemar p = 0.035). Froze the design with a hash manifest for a one-time held-out evaluation, which is still pending.
+- Kept a Qwen evidence verifier opt-in after it missed development targets set in advance (33 of 50 expected actions, McNemar p = 0.035).
+- Froze the design with a hash manifest and ran 100 held-out questions once. Human-graded success was 41 of 100 for the default and 67 of 100 with the verifier (paired 28 against 2, p < 0.001), although the smaller development review had shown no difference. The verifier stays opt-in pending a cost decision: 4 s answers and 14 of 68 false declines.
 
 ## Model adaptation
 
