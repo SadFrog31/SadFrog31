@@ -1,67 +1,72 @@
 # Daniil Savchenko
 
-**AI Engineer · Python · Retrieval, evaluation and LLM infrastructure** · Prague
+**AI Engineer · Python · Retrieval, LLM evaluation and inference infrastructure** · Prague (CET) · open to EU and US remote
 
-I build local LLM systems and the evaluation that decides whether they ship. My work covers retrieval with source-checked answers, fine-tuning experiments, durable inference queues and release gates. Each result in these repositories can be replayed offline, and I keep negative results when the data calls for them.
+I build LLM search and inference services in Python, and I measure whether they work before they ship. When the data says a change isn't ready, I block it and write down why.
 
 [Email](mailto:daniil.savchenko31@gmail.com) · [Project experience](EXPERIENCE.md)
+<!-- CV slot: add " · [CV](<link to PDF>)" to the line above once the PDF is uploaded. -->
 
-**Stack:** Python · PyTorch · Transformers · PEFT/LoRA · Ollama · FastAPI · PostgreSQL · SQLite FTS5 · Pydantic · Docker · pytest · Ruff · uv · GitHub Actions
+Each project has tests, CI and reproducible results, and I keep improving them: see each repo's changelog.
+
+**Stack:** Python · FastAPI · PostgreSQL · SQLite FTS5 · Qdrant · Ollama · OpenAI-compatible APIs · PyTorch · Transformers · PEFT/LoRA · Pydantic · Prometheus · OpenTelemetry · Docker · pytest · GitHub Actions
 
 ## Featured projects
 
-| Project | What it shows | Key result |
+| Project | What it does | Key result |
 | --- | --- | --- |
-| [Local Knowledge Assistant](https://github.com/SadFrog31/local-knowledge-assistant) | RAG with validated, line-cited quotes and a streaming API | Kept strict search after 240 held-out questions showed broader search trading abstention for recall |
-| [FastAPI Docs QA](https://github.com/SadFrog31/fastapi-docs-qa) | Version-pinned docs QA with line citations, blinded human review and a frozen held-out test | On 100 held-out questions, human-graded success was 41% for the default and 67% for an opt-in evidence check |
-| [Model Adaptation Lab](https://github.com/SadFrog31/model-adaptation-lab) | LoRA fine-tuning judged against simple baselines | Rejected the adapter: a one-line rule beat it, and neither handled new paraphrases |
-| [Durable Inference Service](https://github.com/SadFrog31/durable-inference-service) | Job queue for local inference on PostgreSQL | Idempotent jobs, fenced leases and budget reservations, tested against real PostgreSQL |
-| [LLM Release Gate](https://github.com/SadFrog31/llm-release-gate) | Regression gate for model releases | Sealed held-out study that replays byte for byte; separates consistent from seed-dependent regressions |
-| [Test-Driven Coding Agent](https://github.com/SadFrog31/test-driven-coding-agent) | Bounded code-repair loop in a Docker sandbox | Independent acceptance tests on the replayed patch, kept separate from the repair loop |
-
-### Local Knowledge Assistant
-
-Searches Markdown and Python files and answers with quotes tied to exact source lines. Quotes are validated before the API streams them.
-
-- On [240 SQuAD 2.0 questions](https://github.com/SadFrog31/local-knowledge-assistant/tree/main/eval/application-v2), strict keyword search returned **21 supported quotes out of 120** and correctly declined **108 of 120** unanswerable questions. Matching any keyword raised support to 87 but cut correct abstentions to 35, so I kept the conservative default.
-- In an [earlier comparison](https://github.com/SadFrog31/local-knowledge-assistant/blob/main/eval/application-v1-ollama/README.md), Qwen 3.5 9B found 27 supported quotes against 20 for word matching, but it answered all 30 unanswerable questions.
-
-*FastAPI · SQLite FTS5 · Ollama · Docker*
+| [FastAPI Docs QA](https://github.com/SadFrog31/fastapi-docs-qa) | Docs assistant that answers with cited source lines, asks to clarify or declines | Shipped a strict mode as an option: it raised blind-graded success (one grader) from 41 to 67 of 100 held-out questions, nearly half of that from correct declines, at ten times the latency |
+| [Durable Inference Service](https://github.com/SadFrog31/durable-inference-service) | PostgreSQL job queue for LLM inference with budgets, metrics and tracing | In a 397-job smoke run with the fake provider, PostgreSQL, Prometheus and Jaeger each counted 397 jobs |
+| [Local Knowledge Assistant](https://github.com/SadFrog31/local-knowledge-assistant) | Local search over code and docs with validated, line-cited quotes | Kept strict search: it declined 108 of 120 impossible questions (broader search: 35), though it supported only 21 of 120 answerable ones |
+| [LLM Release Gate](https://github.com/SadFrog31/llm-release-gate) | PASS/BLOCK/ERROR check for LLM and search changes | On a 15-question development suite, blocked a search change that found 10 of 10 relevant passages (up from 6) but also matched 4 of 5 unanswerable questions |
+| [Model Adaptation Lab](https://github.com/SadFrog31/model-adaptation-lab) | LoRA fine-tuning tested against simple baselines | Recommended against the adapter: its gain was within chance and it missed every new paraphrase |
+| [Test-Driven Coding Agent](https://github.com/SadFrog31/test-driven-coding-agent) | Code-repair loop with independent acceptance tests in Docker | Found and closed a gap in its own grader that let a sorting bug pass |
 
 ### FastAPI Docs QA
 
 Answers questions from the pinned FastAPI 0.115.12 tutorial with cited source lines, a clarifying question or a decline. It runs locally as a web app, CLI and API.
 
-- On development data, choosing the expected action 44 of 50 times looked strong, but [blinded human review](https://github.com/SadFrog31/fastapi-docs-qa/blob/main/DECISIONS.md#human-review-results) estimated only about 17 of 50 responses fully correct.
-- I froze the design with a hash manifest, then ran [100 held-out questions](https://github.com/SadFrog31/fastapi-docs-qa/blob/main/DECISIONS.md#held-out-results-m8) once. Human-graded success was **41 of 100** for the default and **67 of 100** for an opt-in Qwen evidence check (paired 28 against 2), which declined every unanswerable question but took ten times as long and declined more answerable ones. One summary bug fixed after the run is recorded as a deviation.
+- I froze the design with a hash manifest, then ran [100 held-out questions](https://github.com/SadFrog31/fastapi-docs-qa/blob/main/DECISIONS.md#held-out-results-m8) once, graded blind by me as the only grader. Fully correct answers were **41 of 100** for the default and **67 of 100** for an opt-in Qwen evidence check. Declining all 16 unanswerable questions gave 12 of those 26 points. The check cost 14 false declines and ten times the latency, so it stays optional. One summary bug fixed after the run is recorded as a deviation.
+- On development data, choosing the expected action 44 of 50 times looked strong, but [blinded review](https://github.com/SadFrog31/fastapi-docs-qa/blob/main/DECISIONS.md#human-review-results) of a 31-answer sample estimated only about 17 of 50 fully correct.
 
 *FastAPI · SQLite FTS5 · Nomic · Ollama · Docker*
+
+### Durable Inference Service
+
+A CLI and polling workers that run LLM jobs through a PostgreSQL queue, with local Ollama or any OpenAI-compatible API.
+
+- Duplicate submissions become one job, leases are fenced by attempt number, and budgets are reserved inside transactions. Tests run on real PostgreSQL, including contention, lease expiry and killed workers.
+- Optional Prometheus metrics, OpenTelemetry traces and a Grafana dashboard. In a [397-job smoke run](https://github.com/SadFrog31/durable-inference-service#observability-real-postgresql-fake-provider) with the fake provider, all three counted 397 jobs. Sustained load is still untested.
+
+*Python · PostgreSQL · Prometheus · OpenTelemetry · Docker*
+
+### Local Knowledge Assistant
+
+Searches Markdown and Python files and answers with quotes tied to exact source lines. Quotes are validated before the API streams them.
+
+- On [240 SQuAD 2.0 questions](https://github.com/SadFrog31/local-knowledge-assistant/tree/main/eval/application-v2), strict keyword search returned **21 supported quotes out of 120** and correctly declined **108 of 120** unanswerable questions. Matching any keyword raised support to 87 but cut correct declines to 35, so I kept the conservative default.
+- In an earlier 60-question comparison, Qwen 3.5 9B supported 27 of 30 answerable questions against 20 for word matching, but it answered all 30 unanswerable ones. Qdrant is available as an optional vector store.
+
+*FastAPI · SQLite FTS5 · Qdrant · Ollama · Docker*
 
 ### Model Adaptation Lab
 
 Tests whether a LoRA-tuned Qwen model rewrites search queries better than the original question, a prompted rewrite or simple rules.
 
-- The adapter found the target in the top three for **17 of 32** clear requests, up from 14. A paired sign test gave p = 0.25.
-- Every gain came from Python identifiers. A [simple extraction rule tested afterward](https://github.com/SadFrog31/model-adaptation-lab/blob/main/v2/README.md#post-hoc-controls) reached 20. All methods missed the 12 new paraphrases, so the model was not integrated.
+- The adapter found the target in the top three for **17 of 32** clear requests, up from 14 (sign test p = 0.25). Every gain came from Python identifiers, and it missed all 12 new paraphrases.
+- A [simple extraction rule tested afterward](https://github.com/SadFrog31/model-adaptation-lab/blob/main/v2/README.md#post-hoc-controls) reached 20 with no model call, though it also missed every paraphrase and returned passages for 4 of 16 unanswerable questions (the adapter: 3). I recommended against integrating the adapter.
 
 *PyTorch · Transformers · PEFT*
-
-### Durable Inference Service
-
-A CLI and polling workers that run local model jobs through a PostgreSQL queue.
-
-- Idempotent submission, expiring leases fenced by attempt number, and budget reservations made inside transactions. Uncertain outcomes are charged conservatively.
-- Tests run on real PostgreSQL, including contention, lease expiry and killed workers. In a [local Ollama run](https://github.com/SadFrog31/durable-inference-service/blob/main/STATUS.md#live-observations), duplicate submissions returned the same job ID before and after generation.
-
-*Python · PostgreSQL · pytest*
 
 ### More projects
 
 - **[LLM Release Gate](https://github.com/SadFrog31/llm-release-gate):** compares a baseline and a candidate and returns PASS, BLOCK or ERROR with reasons. One new failing check blocks a release even if other checks improve. *Pydantic · Ollama*
-- **[Test-Driven Coding Agent](https://github.com/SadFrog31/test-driven-coding-agent):** repairs a Python file from public tests in a network-isolated, read-only Docker sandbox. A live Qwen run passed all three known tasks on the first edit, so the value of retries is still untested. *Docker · Ollama*
+- **[Test-Driven Coding Agent](https://github.com/SadFrog31/test-driven-coding-agent):** repairs a Python file from public tests in a network-isolated, read-only Docker sandbox, then replays the patch against independent tests. A live Qwen run passed all three known tasks on the first edit, so the value of retries is still untested. *Docker · Ollama*
 
 ## How I work
 
 - **Evaluation first.** Datasets, metrics and thresholds are frozen before held-out runs, and post-hoc analyses are labeled as such.
 - **Reproducible.** Saved outputs replay offline, and CI runs on every repository.
 - **Honest reporting.** Scripted, mocked and live-model results are reported separately, with their limitations.
+
+**Languages:** Ukrainian and Russian (native) · English (upper-intermediate to advanced) · Czech (upper-intermediate)
