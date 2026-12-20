@@ -14,6 +14,7 @@ Independent portfolio projects. They run locally on public or synthetic data. CI
 
 - Built a search API for Markdown and Python files. It validates quotes and their source lines before streaming answers.
 - Evaluated keyword search, context-based ranking and a quote check on 240 SQuAD 2.0 questions, measuring both supported answers and abstentions on unanswerable questions.
+- Added fuzz and end-to-end tests that every answered quote equals the cited file lines, and documented that answers beyond the 4000-byte evidence cap can be missed.
 - Kept strict search as the default (21 of 120 supported, 108 of 120 correct abstentions). Matching any keyword raised support to 87 but cut correct abstentions to 35.
 - Compared a Qwen 3.5 9B selector with word matching: 27 against 20 supported quotes, but Qwen answered all 30 unanswerable questions, so it was not adopted.
 
@@ -35,7 +36,7 @@ Independent portfolio projects. They run locally on public or synthetic data. CI
 **[Model Adaptation Lab](https://github.com/SadFrog31/model-adaptation-lab)** · *PyTorch · Transformers · PEFT*
 
 - Fine-tuned a LoRA query rewriter and compared it with the original questions, prompted rewrites and simple search rules on a pinned index.
-- The adapter raised top-three hits from 14 to 17 of 32 (sign test p = 0.25). A one-line identifier rule tested afterward reached 20.
+- The adapter raised top-three hits from 14 to 17 of 32 (sign test p = 0.25). A one-line identifier rule tested afterward reached 20. Added Holm-adjusted p-values for the six sign tests.
 - Found overlapping templates in the first study and retested on new wording. Rejected integration after every method missed all 12 new paraphrases.
 
 ## Backend and agent infrastructure
@@ -44,9 +45,10 @@ Independent portfolio projects. They run locally on public or synthetic data. CI
 
 - Implemented idempotent job submission, expiring leases fenced by attempt number, and budget reservations made inside transactions.
 - Kept model calls outside database transactions and charged uncertain outcomes conservatively. Added graceful shutdown and a queue health command.
-- Tested on real PostgreSQL, including contention, lease expiry, killed workers and lost database connections.
+- Tested on real PostgreSQL, including contention, lease expiry, killed workers and lost database connections. Added a seeded randomized test that checks budget, lease and terminal-state rules after every step.
 
 **[Test-Driven Coding Agent](https://github.com/SadFrog31/test-driven-coding-agent)** · *Python · Docker · Ollama*
 
 - Built a bounded repair loop that edits one Python file from public tests in a network-isolated, read-only, non-root Docker sandbox.
 - Graded each saved patch with independent acceptance tests kept outside the repair loop. A live Qwen run passed all three known tasks on the first edit, so the value of retries is still untested.
+- Found two more grader gaps in an audit and wrote a stricter acceptance suite. Regrading the saved patches changed no verdict, and a live rerun produced the same patches.

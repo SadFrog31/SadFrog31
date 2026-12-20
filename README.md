@@ -20,7 +20,7 @@ Each project has tests, CI and reproducible results, and I keep improving them: 
 | [Local Knowledge Assistant](https://github.com/SadFrog31/local-knowledge-assistant) | Local search over code and docs with validated, line-cited quotes | Kept strict search: it declined 108 of 120 impossible questions (broader search: 35), though it supported only 21 of 120 answerable ones |
 | [LLM Release Gate](https://github.com/SadFrog31/llm-release-gate) | PASS/BLOCK/ERROR check for LLM and search changes | On a 15-question development suite, blocked a search change that found 10 of 10 relevant passages (up from 6) but also matched 4 of 5 unanswerable questions |
 | [Model Adaptation Lab](https://github.com/SadFrog31/model-adaptation-lab) | LoRA fine-tuning tested against simple baselines | Recommended against the adapter: its gain was within chance and it missed every new paraphrase |
-| [Test-Driven Coding Agent](https://github.com/SadFrog31/test-driven-coding-agent) | Code-repair loop with independent acceptance tests in Docker | Found and closed a gap in its own grader that let a sorting bug pass |
+| [Test-Driven Coding Agent](https://github.com/SadFrog31/test-driven-coding-agent) | Code-repair loop with independent acceptance tests in Docker | Found and closed a gap in its own grader that let a sorting bug pass; a later audit found two more, and the saved live patches still passed when regraded |
 
 ### FastAPI Docs QA
 
@@ -61,7 +61,17 @@ Tests whether a LoRA-tuned Qwen model rewrites search queries better than the or
 ### More projects
 
 - **[LLM Release Gate](https://github.com/SadFrog31/llm-release-gate):** compares a baseline and a candidate and returns PASS, BLOCK or ERROR with reasons. One new failing check blocks a release even if other checks improve. *Pydantic · Ollama*
-- **[Test-Driven Coding Agent](https://github.com/SadFrog31/test-driven-coding-agent):** repairs a Python file from public tests in a network-isolated, read-only Docker sandbox, then replays the patch against independent tests. A live Qwen run passed all three known tasks on the first edit, so the value of retries is still untested. *Docker · Ollama*
+- **[Test-Driven Coding Agent](https://github.com/SadFrog31/test-driven-coding-agent):** repairs a Python file from public tests in a network-isolated, read-only Docker sandbox, then replays the patch against independent tests. A live Qwen run passed all three known tasks on the first edit, and a rerun gave the same patches, so the value of retries is still untested. *Docker · Ollama*
+
+## Latest audit (December 2026)
+
+I audited my own evaluation and test code across all six repositories. Published results and frozen reports were left unchanged; new checks were added beside them.
+
+- **Durable Inference Service:** added a seeded randomized test on real PostgreSQL that checks budget, lease and terminal-state rules after every step. Faults I injected in scratch copies were caught, except one that is redundant because settlement repeats the same check.
+- **Local Knowledge Assistant:** added a 4,000-input fuzz of citation validation and an end-to-end check that every answered quote equals the cited file lines. This also documented a limit: answers beyond the 4000-byte evidence cap can be missed.
+- **Model Adaptation Lab:** added Holm-adjusted p-values to the six sign tests. Matching any keyword still held (adjusted p = 0.0002). The identifier rule I chose after seeing results did not (raw 0.031, adjusted 0.16).
+- **Test-Driven Coding Agent:** found two more wrong repairs the grader accepted and wrote a stricter acceptance suite. Regrading the saved patches changed no verdict, and a live rerun produced the same patches.
+- **All six repositories:** CI actions pinned to commit hashes and weekly dependency updates.
 
 ## How I work
 
